@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronald Reagen Tjhoei | Profil & Admin Backend Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            70: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        neon: {
+                            cyan: '#00f3ff',
+                            emerald: '#10b981',
+                            violet: '#a855f7',
+                            yellow: '#facc15',
+                            pink: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Typewriter Fonts (Courier Prime, Special Elite, JetBrains Mono, VT323) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Force Typewriter Font globally */
+        * {
+            font-family: 'Courier Prime', 'JetBrains Mono', monospace !important;
+        }
+
+        body {
+            background-color: #0b1329;
+            color: #ffffff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            letter-spacing: 0.02em;
+            font-size: 1.05rem;
+        }
+
+        h1, h2, h3, .font-typewriter-heading {
+            font-family: 'Special Elite', 'Courier Prime', monospace !important;
+            letter-spacing: 0.05em;
+        }
+
+        .font-typewriter-mono {
+            font-family: 'JetBrains Mono', 'Courier Prime', monospace !important;
+        }
+
+        .font-typewriter-screen {
+            font-family: 'VT323', 'Courier Prime', monospace !important;
+        }
+
+        /* Bright Glowing Wallpaper Background */
+        .bg-public-wallpaper {
+            background-image: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.25), transparent 70%),
+                              radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.2), transparent 60%),
+                              linear-gradient(rgba(11, 19, 41, 0.88), rgba(11, 19, 41, 0.94)), 
+                              url('https://share.google/QWf1GTK1YCRefqGSI');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Vibrant Glowing Effects */
+        .shadow-neon-bright {
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.4), 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+        .shadow-neon-emerald {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+        .text-glow-emerald {
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.8), 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .card-hover-effect {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px -5px rgba(0, 243, 255, 0.5);
+            border-color: #00f3ff;
+        }
+
+        /* Typewriter Glowing Cursor Effect */
+        .typewriter-cursor::after {
+            content: '█';
+            animation: blink 0.9s infinite;
+            color: #00f3ff;
+            margin-left: 3px;
+            text-shadow: 0 0 10px #00f3ff;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Pattern Lock Canvas styling */
+        #pattern-canvas {
+            touch-action: none;
+            cursor: pointer;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: perspective(200px) rotateY(-8deg) rotateZ(-1deg); }
+            50% { transform: perspective(200px) rotateY(12deg) rotateZ(2deg); }
+        }
+        .flag-wave {
+            animation: flagWave 3s ease-in-out infinite;
+            transform-origin: left center;
+        }
+
+        /* Custom Bright Scrollbars */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #060c1a; }
+        ::-webkit-scrollbar-thumb { background: #00f3ff; border-radius: 999px; box-shadow: 0 0 10px #00f3ff; }
+
+        /* Snake Game Canvas & D-Pad Styling */
+        #snake-canvas-container {
+            touch-action: none;
+        }
+        .snake-dpad-btn {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .snake-dpad-btn:active {
+            background-color: #10b981;
+            color: #020617;
+            transform: scale(0.94);
+        }
+    </style>
+</head>
+<body class="antialiased bg-public-wallpaper min-h-screen relative text-slate-100 font-typewriter-mono">
+
+    <!-- Bright Floating Toast -->
+    <div id="toast" class="fixed top-5 right-5 z-[200] transform translate-x-full transition-all duration-300 bg-slate-900 text-cyan-300 text-sm font-bold px-5 py-3.5 rounded-2xl shadow-neon-bright flex items-center gap-3 border-2 border-cyan-400 backdrop-blur-xl font-typewriter-mono">
+        <span id="toast-icon" class="text-xl">✨</span>
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 1: PUBLIC FRONTEND WEBSITE                                   -->
+    <!-- ================================================================= -->
+    <div id="view-public" class="w-full pb-20 md:pb-12">
+        <header class="sticky top-0 z-40 w-full bg-slate-950/90 backdrop-blur-md border-b-2 border-cyan-400/60 shadow-lg">
+            <div class="max-w-md md:max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+                <a href="#hero" class="font-bold text-lg text-cyan-300 tracking-wider flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 flex items-center justify-center font-typewriter-mono font-black text-sm shadow-md ring-2 ring-cyan-300">RR</span>
+                    <span class="font-typewriter-heading text-white text-glow-cyan text-xl">Ronald<span class="text-amber-300">.9</span></span>
+                </a>
+                <nav class="hidden md:flex space-x-5 text-sm font-bold text-cyan-100 font-typewriter-mono">
+                    <a href="#biodata" class="hover:text-amber-300 transition hover:underline">Biodata</a>
+                    <a href="#pendidikan" class="hover:text-amber-300 transition hover:underline">Pendidikan</a>
+                    <a href="#proyek" class="hover:text-amber-300 transition hover:underline">Proyek</a>
+                    <a href="#hobi" class="hover:text-amber-300 transition hover:underline">Hobi</a>
+                    <a href="#keahlian" class="hover:text-amber-300 transition hover:underline">Keahlian</a>
+                    <a href="#game-ular" class="text-emerald-300 hover:text-amber-300 transition hover:underline">🐍 Game</a>
+                </nav>
+                
+                <div class="flex items-center space-x-2">
+                    <!-- Quick Mobile Shortcut to Snake Game -->
+                    <a href="#game-ular" class="md:hidden bg-slate-900 text-emerald-300 border border-emerald-400/70 hover:bg-slate-800 font-bold text-xs px-3 py-2.5 rounded-xl flex items-center gap-1 transition">
+                        <span>🐍</span>
+                        <span>Game</span>
+                    </a>
+
+                    <!-- Switch to Full-Screen Backend Security Button -->
+                    <button onclick="openSecurityGateway()" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 hover:brightness-110 active:scale-95 font-black text-xs px-4 py-2.5 rounded-xl shadow-neon-bright flex items-center gap-2 transition font-typewriter-mono uppercase tracking-wider">
+                        <span>🔐</span>
+                        <span class="hidden sm:inline">Portal Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section id="hero" class="relative overflow-hidden px-5 pt-10 pb-12 max-w-md md:max-w-3xl mx-auto text-center rounded-3xl my-6 bg-slate-900/90 backdrop-blur-2xl border-2 border-cyan-400/60 shadow-neon-bright">
+            <div class="mb-5 flex flex-wrap items-center justify-center gap-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-md">
+                    <div class="flag-wave w-6 h-4 rounded-[2px] border border-slate-700 overflow-hidden flex flex-col">
+                        <div class="h-1/2 bg-red-600"></div>
+                        <div class="h-1/2 bg-white"></div>
+                    </div>
+                    <span class="text-xs font-black text-emerald-300 tracking-widest font-typewriter-mono">INDONESIA</span>
+                </div>
+
+                <a id="display-wallpaper-link" href="https://share.google/QWf1GTK1YCRefqGSI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-950 border-2 border-cyan-400 text-cyan-300 shadow-md hover:bg-slate-800 transition">
+                    <span>🎨 Source Wallpaper</span>
+                    <span class="text-cyan-200">↗</span>
+                </a>
+            </div>
+
+            <div class="relative z-10">
+                <div class="relative inline-block mb-5">
+                    <div class="relative w-40 h-40 md:w-48 md:h-48 mx-auto rounded-full bg-gradient-to-tr from-cyan-400 via-emerald-400 to-amber-300 p-1.5 shadow-neon-bright ring-4 ring-cyan-400/30 hover:scale-105 transition duration-300">
+                        <img id="display-photo" src="https://share.google/ZBJU3gBXaZvalNEnj" 
+                             alt="Ronald Reagen Tjhoei" 
+                             class="w-full h-full object-cover rounded-full shadow-inner bg-slate-950"
+                             onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');" />
+                        <div id="photo-fallback" class="hidden w-full h-full rounded-full bg-slate-950 flex flex-col items-center justify-center text-cyan-300 font-typewriter-mono shadow-inner border-2 border-cyan-400">
+                            <span class="text-2xl md:text-3xl font-black tracking-widest text-glow-cyan">RR</span>
+                            <span id="display-badge-fallback" class="text-xs font-bold text-amber-300">Class of 9</span>
+                        </div>
+                    </div>
+                    <span id="display-grade-badge" class="absolute bottom-2 right-1 bg-slate-950 text-emerald-300 border-2 border-emerald-400 font-black text-xs uppercase px-3.5 py-1 rounded-full shadow-lg flex items-center gap-2 font-typewriter-mono">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        Kelas 9
+                    </span>
+                </div>
+
+                <h1 id="display-name" class="text-3xl md:text-5xl font-typewriter-heading text-white text-glow-cyan tracking-wide mb-3">
+                    Ronald Reagen Tjhoei
+                </h1>
+                <p id="display-title" class="text-lg md:text-xl font-bold text-amber-300 mb-4 typewriter-cursor text-glow-emerald">
+                    Siswa SMP • Web Enthusiast • Student Leader
+                </p>
+                <p id="display-bio" class="text-base md:text-lg text-cyan-100 leading-relaxed max-w-xl mx-auto mb-8 font-typewriter-mono">
+                    Selamat datang di website pribadi saya! Saya Ronald, pelajar kelas 9 yang passionate mengembangkan tampilan web modern, aktif berolahraga, dan giat berorganisasi di sekolah.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-2 font-typewriter-mono">
+                    <div class="bg-slate-950 p-4 rounded-2xl border-2 border-cyan-400/60 shadow-md card-hover-effect">
+                        <span id="display-stat-1" class="block text-3xl font-typewriter-heading text-cyan-300 text-glow-cyan">9</span>
+                        <span class="text-xs font-bold text-cyan-100">Tingkat SMP</span>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-2xl border-2 border-emerald-400/60 shadow-md card-hover-effect">
+                        <span id="display-stat-2" class="block text-3xl font-typewriter-heading text-emerald-300 text-glow-emerald">4+</span>
+                        <span class="text-xs font-bold text-cyan-100">Proyek Cards</span>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-2xl border-2 border-amber-400/60 shadow-md card-hover-effect">
+                        <span id="display-stat-3" class="block text-3xl font-typewriter-heading text-amber-300">3</span>
+                        <span class="text-xs font-bold text-cyan-100">Hobi Utama</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="biodata" class="px-4 py-3 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <details class="group bg-slate-900/90 rounded-3xl border-2 border-cyan-400/60 shadow-lg overflow-hidden transition-all duration-300">
+                <summary class="cursor-pointer p-5 flex items-center justify-between list-none select-none hover:bg-slate-800/80 transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-950 border-2 border-cyan-400 flex items-center justify-center text-cyan-300 text-2xl font-bold shadow-md">
+                            📋
+                        </div>
+                        <div>
+                            <h2 class="text-lg md:text-xl font-typewriter-heading text-amber-300">Biodata Lengkap Ronald</h2>
+                            <p class="text-xs text-cyan-200">Detail info profil siswa</p>
+                        </div>
+                    </div>
+                    <span class="chevron-icon text-cyan-300 text-3xl font-black transition-transform duration-300 group-open:rotate-180">
+                        ▾
+                    </span>
+                </summary>
+
+                <div class="px-5 pb-6 pt-3 border-t-2 border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-400/40">
+                        <span class="block font-black text-cyan-300 text-xs">NAMA LENGKAP</span>
+                        <span id="bio-full-name" class="font-bold text-white text-base">Ronald Reagen Tjhoei</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-400/40">
+                        <span class="block font-black text-cyan-300 text-xs">SEKOLAH</span>
+                        <span class="font-bold text-white text-base">
+                            <a id="bio-school-link" href="https://mutiarabangsa.sch.id" target="_blank" rel="noopener noreferrer" class="hover:underline text-emerald-300">Sekolah Mutiara Bangsa</a>
+                        </span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-400/40">
+                        <span class="block font-black text-cyan-300 text-xs">KELAS / STATUS</span>
+                        <span id="bio-grade-status" class="font-bold text-white text-base">Kelas 9 (Siswa Aktif)</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-400/40">
+                        <span class="block font-black text-cyan-300 text-xs">MINAT UTAMA</span>
+                        <span id="bio-interests" class="font-bold text-white text-base">Web Development, Basket & Design</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-amber-400/50 md:col-span-2">
+                        <span class="block font-black text-amber-300 text-xs">MOTTO HIDUP</span>
+                        <span id="bio-motto" class="font-bold italic text-amber-200 text-base">"Terus belajar, berinovasi, dan membawa dampak positif bagi lingkungan sekitar."</span>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section id="pendidikan" class="px-4 py-3 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <div class="bg-slate-900/90 rounded-3xl p-6 md:p-8 border-2 border-emerald-400/60 shadow-lg">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-400 to-amber-300 flex items-center justify-center text-slate-950 text-2xl font-black shadow-lg">
+                        🎓
+                    </div>
+                    <div>
+                        <h2 class="text-lg md:text-2xl font-typewriter-heading text-white text-glow-emerald">Riwayat Pendidikan</h2>
+                        <p class="text-xs text-emerald-300">Jejak akademis sekolah</p>
+                    </div>
+                </div>
+
+                <div class="relative pl-6 space-y-6 border-l-4 border-cyan-400">
+                    <div class="relative">
+                        <div class="absolute -left-[33px] top-1 w-5 h-5 rounded-full bg-amber-300 border-4 border-slate-950 ring-4 ring-amber-300/30"></div>
+                        <span class="text-xs font-black text-slate-950 bg-amber-300 px-3 py-1 rounded-full border border-amber-400 font-typewriter-mono">
+                            2022 - Sekarang
+                        </span>
+                        <h3 id="edu-school-name" class="font-bold text-white text-base md:text-xl mt-2">SMP Sekolah Mutiara Bangsa</h3>
+                        <p class="text-sm text-cyan-300 font-bold mt-1 font-typewriter-mono">
+                            🌐 <a id="edu-school-url" href="https://mutiarabangsa.sch.id" target="_blank" rel="noopener noreferrer" class="hover:underline">mutiarabangsa.sch.id</a>
+                        </p>
+                        <p class="text-sm text-slate-200 mt-1 leading-relaxed">Siswa Kelas 9 • Aktif Organisasi OSIS/Panitia & Ekstrakurikuler Pemrograman/TIK</p>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-[33px] top-1 w-5 h-5 rounded-full bg-cyan-400 border-4 border-slate-950"></div>
+                        <span class="text-xs font-bold text-cyan-300 bg-slate-950 px-3 py-1 rounded-full border border-cyan-400/50 font-typewriter-mono">
+                            2016 - 2022
+                        </span>
+                        <h3 class="font-bold text-white text-base md:text-xl mt-2">SD Sekolah Mutiara Bangsa</h3>
+                        <p class="text-sm text-slate-200 mt-1 leading-relaxed">Lulusan Terbaik • Perwakilan Lomba Sains & Olimpiade Matematika Tingkat Sekolah</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek" class="px-4 py-3 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg md:text-2xl font-typewriter-heading text-white flex items-center gap-2 text-glow-cyan">
+                    <span>💻</span> Proyek ICT Cards
+                </h2>
+                <a href="https://ictcodehub.web.id/student" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-slate-950 bg-cyan-300 px-3.5 py-1.5 rounded-full border-2 border-cyan-400 hover:bg-amber-300 transition">
+                    ictcodehub.web.id/student ↗
+                </a>
+            </div>
+
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamic Projects Rendered by JS -->
+            </div>
+        </section>
+
+        <section id="hobi" class="px-4 py-3 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg md:text-2xl font-typewriter-heading text-white flex items-center gap-2 text-glow-emerald">
+                    <span>🎯</span> Hobi Cards
+                </h2>
+                <span class="text-xs font-bold text-emerald-300 bg-slate-950 px-3.5 py-1.5 rounded-full border-2 border-emerald-400 font-typewriter-mono">
+                    Minat Utama
+                </span>
+            </div>
+
+            <div id="hobbies-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Dynamic Hobbies Rendered by JS -->
+            </div>
+        </section>
+
+        <section id="keahlian" class="px-4 py-3 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <h2 class="text-lg md:text-2xl font-typewriter-heading text-white mb-5 flex items-center gap-2 text-glow-cyan">
+                <span>⚡</span> Keahlian & Minat
+            </h2>
+            
+            <div id="skills-container" class="grid grid-cols-2 gap-3 md:gap-4">
+                <!-- Dynamic Skills Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION MINI GAME: GAME ULAR -->
+        <section id="game-ular" class="px-4 py-4 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <div class="bg-slate-900/90 rounded-3xl p-5 md:p-8 border-2 border-emerald-400/70 shadow-neon-emerald">
+                <!-- Header Game & Papan Skor -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b-2 border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400 text-emerald-300 text-xs font-bold mb-2">
+                            <span>🎮</span> ICT Mini Game Showcase
+                        </div>
+                        <h2 class="text-xl md:text-2xl font-typewriter-heading text-white text-glow-emerald flex items-center gap-2">
+                            <span>🐍</span> Game Ular Klasik
+                        </h2>
+                        <p class="text-xs text-cyan-200 mt-0.5">Target Menang: <strong class="text-amber-300">300 Poin</strong></p>
+                    </div>
+
+                    <div class="flex items-center gap-3 self-start sm:self-center">
+                        <div class="bg-slate-950 px-4 py-2.5 rounded-2xl border-2 border-emerald-400/60 text-center min-w-[85px]">
+                            <span class="block text-[10px] uppercase tracking-wider text-cyan-200 font-bold">Skor</span>
+                            <span id="snake-current-score" class="text-2xl font-typewriter-heading text-emerald-300 text-glow-emerald">0</span>
+                        </div>
+                        <div class="bg-slate-950 px-4 py-2.5 rounded-2xl border-2 border-amber-400/60 text-center min-w-[85px]">
+                            <span class="block text-[10px] uppercase tracking-wider text-cyan-200 font-bold">Rekor</span>
+                            <span id="snake-high-score" class="text-2xl font-typewriter-heading text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Kanvas Permainan -->
+                <div class="max-w-md mx-auto space-y-4">
+                    <div id="snake-canvas-container" class="relative w-full aspect-square bg-slate-950 rounded-2xl overflow-hidden border-2 border-cyan-400/70 shadow-inner">
+                        <canvas id="snakeGameCanvas" class="block w-full h-full"></canvas>
+
+                        <!-- Overlay Mulai / Menang / Kalah -->
+                        <div id="snake-overlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center transition-opacity duration-200 z-10">
+                            <div id="snake-overlay-icon" class="text-4xl mb-2">🐍</div>
+                            <h3 id="snake-overlay-title" class="text-xl md:text-2xl font-typewriter-heading text-white text-glow-cyan mb-2">Siap Bermain?</h3>
+                            <p id="snake-overlay-desc" class="text-xs md:text-sm text-cyan-100 leading-relaxed mb-4 max-w-xs">
+                                Kendalikan ular untuk memakan apel merah dan tumbuh semakin panjang!
+                            </p>
+
+                            <ul id="snake-rules-list" class="text-left bg-slate-900/90 border border-cyan-400/40 p-3.5 rounded-xl text-xs text-cyan-100 space-y-1.5 mb-5 w-full">
+                                <li>🎮 <strong>Kontrol:</strong> Panah / WASD (PC) atau Swipe / D-Pad (HP).</li>
+                                <li>🏆 <strong>Menang:</strong> Capai skor <strong class="text-amber-300">300 poin</strong> (30 apel).</li>
+                                <li>💥 <strong>Kalah:</strong> Menabrak dinding atau tubuh sendiri.</li>
+                            </ul>
+
+                            <button type="button" id="snake-start-btn" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 hover:brightness-110 text-slate-950 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl shadow-neon-bright transition uppercase tracking-wider">
+                                ▶ Mulai Permainan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Restart -->
+                    <button type="button" id="snake-restart-btn" class="w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 font-bold text-xs border-2 border-cyan-400/50 transition flex items-center justify-center gap-2">
+                        <span>🔄</span>
+                        <span>Mulai Ulang (Restart)</span>
+                    </button>
+
+                    <!-- Kontrol D-Pad Layar Sentuh -->
+                    <div class="grid grid-cols-3 gap-2 max-w-[210px] mx-auto pt-1" aria-label="Kontrol Arah Ular">
+                        <button type="button" data-snake-dir="UP" class="snake-dpad-btn col-start-2 row-start-1 h-12 bg-slate-950 border-2 border-cyan-400/50 rounded-xl text-cyan-300 font-black text-lg flex items-center justify-center shadow-md transition">▲</button>
+                        <button type="button" data-snake-dir="LEFT" class="snake-dpad-btn col-start-1 row-start-2 h-12 bg-slate-950 border-2 border-cyan-400/50 rounded-xl text-cyan-300 font-black text-lg flex items-center justify-center shadow-md transition">◀</button>
+                        <button type="button" data-snake-dir="DOWN" class="snake-dpad-btn col-start-2 row-start-2 h-12 bg-slate-950 border-2 border-cyan-400/50 rounded-xl text-cyan-300 font-black text-lg flex items-center justify-center shadow-md transition">▼</button>
+                        <button type="button" data-snake-dir="RIGHT" class="snake-dpad-btn col-start-3 row-start-2 h-12 bg-slate-950 border-2 border-cyan-400/50 rounded-xl text-cyan-300 font-black text-lg flex items-center justify-center shadow-md transition">▶</button>
+                    </div>
+
+                    <!-- Instruksi Singkat -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-cyan-400/40 text-xs text-cyan-200 leading-relaxed">
+                        <strong class="text-amber-300">Aturan & Cara Bermain:</strong> Gunakan tombol <strong class="text-white">Panah / WASD</strong> atau <strong class="text-white">Swipe / D-Pad</strong> untuk bergerak. Setiap apel bernilai <strong class="text-emerald-300">+10 poin</strong>. Capai <strong class="text-amber-300">300 poin</strong> untuk <strong class="text-emerald-300">Menang</strong>, dan hindari menabrak dinding atau ekor sendiri agar tidak <strong class="text-rose-400">Kalah</strong>. Rekor tertinggi tersimpan otomatis.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="px-4 py-6 max-w-md md:max-w-3xl mx-auto font-typewriter-mono">
+            <div class="bg-slate-900/90 rounded-3xl p-6 md:p-8 border-2 border-cyan-400 shadow-neon-bright">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-950 border-2 border-cyan-400 text-cyan-300 text-3xl mb-3 shadow-md">
+                        ✉️
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-typewriter-heading text-white text-glow-cyan">Kirim Pesan ke Ronald</h2>
+                    <p class="text-xs md:text-sm text-cyan-200 mt-1">
+                        Pesan Anda akan langsung terkirim ke Inbox Dashboard Backend Ronald.
+                    </p>
+                </div>
+
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="nama" class="block text-xs font-black text-cyan-300 mb-1">Nama Lengkap <span class="text-rose-400">*</span></label>
+                        <input type="text" id="nama" name="nama" required minlength="3" placeholder="Masukkan nama Anda" 
+                               class="w-full px-4 py-3.5 text-sm rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300 transition" />
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-xs font-black text-cyan-300 mb-1">Email <span class="text-rose-400">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="contoh: nama@email.com" 
+                               class="w-full px-4 py-3.5 text-sm rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300 transition" />
+                    </div>
+
+                    <div>
+                        <label for="pesan" class="block text-xs font-black text-cyan-300 mb-1">Pesan / Diskusi <span class="text-rose-400">*</span></label>
+                        <textarea id="pesan" name="pesan" rows="3" required minlength="5" placeholder="Tuliskan pesan Anda di sini..." 
+                                  class="w-full px-4 py-3.5 text-sm rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300 transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 hover:brightness-110 text-slate-950 font-black text-sm py-4 px-6 rounded-xl shadow-neon-bright flex items-center justify-center space-x-2 transition uppercase tracking-wider">
+                        <span>🚀</span>
+                        <span>Kirim Pesan ke Admin Dashboard</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                    <span class="text-cyan-200">Hubungi langsung via:</span>
+                    <div class="flex items-center space-x-4">
+                        <a id="link-wa" href="https://wa.me/6281234567890" target="_blank" class="font-black text-emerald-300 hover:underline flex items-center gap-1 text-sm">
+                            <span>💬 WhatsApp</span>
+                        </a>
+                        <span class="text-slate-600">•</span>
+                        <a id="link-email" href="mailto:ronaldreagen@mutiara.sch.id" class="font-black text-cyan-300 hover:underline flex items-center gap-1 text-sm">
+                            <span>✉️ Direct Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 px-4 text-xs text-cyan-200 bg-slate-950 border-t-2 border-cyan-400/50 mt-8 font-typewriter-mono">
+            <div class="max-w-md mx-auto space-y-3">
+                <p class="font-bold text-white text-sm">
+                    Siswa Kelas 9 • <a id="footer-school" href="https://mutiarabangsa.sch.id" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-black hover:underline">Sekolah Mutiara Bangsa</a>
+                </p>
+                <p class="text-xs text-cyan-300">
+                    © 2026 Ronald Reagen Tjhoei. Bright Typewriter Theme & Full-Screen CMS.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: HIGH SECURITY GATEWAY (PATTERN LOCK BENTUK V + PASSWORD)  -->
+    <!-- ================================================================= -->
+    <div id="view-security-auth" class="fixed inset-0 z-50 bg-slate-950/95 text-slate-100 hidden flex flex-col items-center justify-center p-4 overflow-y-auto backdrop-blur-2xl font-typewriter-mono">
+        <div class="max-w-md w-full bg-slate-900 rounded-3xl border-2 border-cyan-400 p-6 md:p-8 shadow-neon-bright relative text-center">
+            
+            <!-- Close Auth View -->
+            <button onclick="closeSecurityGateway()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 flex items-center justify-center font-bold text-base transition border border-cyan-400/50">
+                ✕
+            </button>
+
+            <!-- Gateway Header -->
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 flex items-center justify-center text-3xl font-black mb-3 shadow-lg">
+                🛡️
+            </div>
+            <h2 class="text-xl md:text-2xl font-typewriter-heading text-white text-glow-cyan tracking-wide">Admin Security Portal</h2>
+            <p class="text-xs text-cyan-200 mt-1 mb-6">Autentikasi Dua Lapis dengan Kredensial & Pattern Lock "Bentuk V"</p>
+
+            <!-- STEP 1: PASSWORD AUTH -->
+            <div id="auth-step-1" class="space-y-4">
+                <form onsubmit="handleStep1Auth(event)" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-black text-cyan-300 mb-1">Username Admin</label>
+                        <input type="text" id="auth-username" required placeholder="Username"
+                               class="w-full px-4 py-3.5 text-sm rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white focus:outline-none focus:border-amber-300 transition" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black text-cyan-300 mb-1">Password</label>
+                        <div class="relative">
+                            <input type="password" id="auth-password" required placeholder="••••••••••••"
+                                   class="w-full px-4 py-3.5 text-sm rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white focus:outline-none focus:border-amber-300 transition" />
+                            <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-3.5 text-slate-400 hover:text-white text-sm font-bold">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="auth-lockout-notice" class="hidden p-3.5 bg-rose-950/90 border-2 border-rose-500 rounded-xl text-xs text-rose-200 text-center font-bold animate-pulse">
+                        ⚠️ Akses Dikunci Sementara! Coba lagi dalam <span id="cooldown-timer" class="font-black text-amber-300 text-sm">30</span>s
+                    </div>
+
+                    <button type="submit" id="btn-submit-step1" class="w-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black text-sm py-4 rounded-xl shadow-lg hover:brightness-110 transition uppercase tracking-wider">
+                        Verifikasi Kredensial Lapis 1 ➔
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 2: V-PATTERN LOCK GRID (KANVAS GRID 3x3) -->
+            <div id="auth-step-2" class="hidden space-y-4">
+                <div class="p-3.5 bg-cyan-950/80 rounded-2xl border-2 border-cyan-400 text-xs">
+                    <span class="text-amber-300 font-bold block mb-1">🔒 Lapis 2: Pattern Lock "Bentuk V"</span>
+                    <span class="text-cyan-100 text-xs">Hubungkan titik dari <b>Kiri-Atas ➔ Bawah-Tengah ➔ Kanan-Atas</b> membentuk V.</span>
+                </div>
+
+                <!-- Canvas Pattern Screen -->
+                <div id="pattern-box" class="relative mx-auto w-64 h-64 bg-slate-950 rounded-2xl border-2 border-cyan-400 shadow-inner flex items-center justify-center overflow-hidden">
+                    <canvas id="pattern-canvas" width="256" height="256" class="rounded-2xl"></canvas>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-bold px-2">
+                    <span id="pattern-status-text" class="text-cyan-300">Gambar Pola V...</span>
+                    <button type="button" onclick="resetPatternCanvas()" class="text-amber-300 hover:underline text-xs">
+                        Ulangi Pola
+                    </button>
+                </div>
+
+                <button type="button" onclick="verifyPatternLock()" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm py-4 rounded-xl shadow-lg transition uppercase tracking-wider">
+                    Buka Backend Full-Screen 🚀
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: FULL-SCREEN BACKEND CMS WITH SIDEBAR MENU                -->
+    <!-- ================================================================= -->
+    <div id="view-backend" class="fixed inset-0 z-50 bg-slate-900 text-slate-100 hidden flex flex-col md:flex-row overflow-hidden font-typewriter-mono">
+        
+        <!-- SIDEBAR MENU (DESKTOP & MOBILE RESPONSIVE) -->
+        <aside class="w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r-2 border-cyan-400/60 flex-shrink-0 flex flex-col justify-between">
+            <div>
+                <!-- Sidebar Top Brand Header -->
+                <div class="p-5 border-b-2 border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black text-sm flex items-center justify-center shadow-md">RR</span>
+                        <div>
+                            <h1 class="font-typewriter-heading text-base text-white tracking-wide text-glow-cyan">Ronald CMS</h1>
+                            <span class="text-xs text-emerald-300 font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Admin Active
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigation Menu Links -->
+                <nav class="p-3 space-y-1.5 text-xs font-bold">
+                    <button onclick="switchBackendTab('overview')" id="nav-btn-overview" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 bg-cyan-400 text-slate-950 transition font-black">
+                        <span class="text-base">📊</span>
+                        <span>Dashboard Overview</span>
+                    </button>
+                    <button onclick="switchBackendTab('profile')" id="nav-btn-profile" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <span class="text-base">📝</span>
+                        <span>Profil & Link Media</span>
+                    </button>
+                    <button onclick="switchBackendTab('projects')" id="nav-btn-projects" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <span class="text-base">💻</span>
+                        <span>Proyek Cards</span>
+                    </button>
+                    <button onclick="switchBackendTab('hobbies')" id="nav-btn-hobbies" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <span class="text-base">🎯</span>
+                        <span>Hobi Cards</span>
+                    </button>
+                    <button onclick="switchBackendTab('skills')" id="nav-btn-skills" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <span class="text-base">⚡</span>
+                        <span>Keahlian Cards</span>
+                    </button>
+                    <button onclick="switchBackendTab('inbox')" id="nav-btn-inbox" class="w-full text-left p-3.5 rounded-xl flex items-center justify-between text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-base">✉️</span>
+                            <span>Inbox Pesan</span>
+                        </div>
+                        <span id="cms-inbox-badge" class="bg-emerald-400 text-slate-950 text-xs px-2 py-0.5 rounded-full hidden font-black">0</span>
+                    </button>
+                    <button onclick="switchBackendTab('security')" id="nav-btn-security" class="w-full text-left p-3.5 rounded-xl flex items-center gap-3 text-cyan-200 hover:text-white hover:bg-slate-900 transition">
+                        <span class="text-base">🛡️</span>
+                        <span>Security & Access</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer Controls -->
+            <div class="p-4 border-t-2 border-slate-800 space-y-2">
+                <button onclick="closeBackendToPublic()" class="w-full py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold text-xs flex items-center justify-center gap-2 border border-cyan-400/50 transition">
+                    <span>🌐</span>
+                    <span>Lihat Web Publik</span>
+                </button>
+                <button onclick="handleAdminLogout()" class="w-full py-3 px-3 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-300 font-bold text-xs flex items-center justify-center gap-2 border border-rose-500/50 transition">
+                    <span>🚪</span>
+                    <span>Keluar / Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN BACKEND CONTENT AREA -->
+        <main class="flex-1 bg-slate-900 overflow-y-auto p-4 md:p-8">
+            
+            <!-- TOP BAR HEADER -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b-2 border-slate-800 mb-6 gap-4">
+                <div>
+                    <h2 id="cms-page-title" class="text-xl md:text-3xl font-typewriter-heading text-white text-glow-cyan">Dashboard Overview</h2>
+                    <p class="text-xs text-cyan-200 mt-1">Selamat datang di Panel Sistem Administrator Ronald Reagen Tjhoei</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border-2 border-emerald-400 text-xs font-bold flex items-center gap-2">
+                        <span>🛡️</span> Security Session Active
+                    </span>
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 1: OVERVIEW -->
+            <div id="panel-overview" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-6 bg-slate-950 rounded-2xl border-2 border-cyan-400 shadow-md">
+                        <span class="text-cyan-200 text-xs font-bold block mb-1">Total Proyek Cards</span>
+                        <span id="stat-proj-count" class="text-4xl font-typewriter-heading text-cyan-300 text-glow-cyan">0</span>
+                    </div>
+                    <div class="p-6 bg-slate-950 rounded-2xl border-2 border-emerald-400 shadow-md">
+                        <span class="text-cyan-200 text-xs font-bold block mb-1">Total Hobi Cards</span>
+                        <span id="stat-hobby-count" class="text-4xl font-typewriter-heading text-emerald-300 text-glow-emerald">0</span>
+                    </div>
+                    <div class="p-6 bg-slate-950 rounded-2xl border-2 border-amber-400 shadow-md">
+                        <span class="text-cyan-200 text-xs font-bold block mb-1">Pesan Inbox Masuk</span>
+                        <span id="stat-inbox-count" class="text-4xl font-typewriter-heading text-amber-300">0</span>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-slate-950 rounded-3xl border-2 border-cyan-400/60 space-y-3">
+                    <h3 class="font-typewriter-heading text-lg text-white">Aksi Cepat Konten & Tautan</h3>
+                    <p class="text-xs text-cyan-100 leading-relaxed font-typewriter-mono">
+                        Anda memiliki kendali penuh atas semua teks, foto, tautan URL proyek, dan kartu yang ditampilkan pada website publik. Gunakan menu sidebar untuk navigasi cepat.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchBackendTab('projects')" class="px-5 py-2.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 rounded-xl text-xs font-black transition">
+                            + Kelola Proyek Cards
+                        </button>
+                        <button onclick="switchBackendTab('profile')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-cyan-400/40 rounded-xl text-xs font-bold transition">
+                            ⚙️ Edit Foto & Link Media
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 2: PROFILE & LINKS -->
+            <div id="panel-profile" class="hidden space-y-6 max-w-3xl">
+                <div class="p-6 bg-slate-950 rounded-3xl border-2 border-cyan-400/60 space-y-4">
+                    <h3 class="font-typewriter-heading text-lg text-white border-b-2 border-slate-800 pb-3">Informasi Utama & Foto</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">Nama Lengkap</label>
+                            <input type="text" id="cms-name" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">Subtitle / Jabatan</label>
+                            <input type="text" id="cms-title" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-bold text-cyan-300 mb-1">Deskripsi Bio Hero</label>
+                            <textarea id="cms-bio" rows="3" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">URL Foto Profil</label>
+                            <input type="text" id="cms-photo" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">URL Wallpaper Background</label>
+                            <input type="text" id="cms-wallpaper" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-slate-950 rounded-3xl border-2 border-cyan-400/60 space-y-4">
+                    <h3 class="font-typewriter-heading text-lg text-white border-b-2 border-slate-800 pb-3">Kontak & Tautan Sekolah</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">Nama Sekolah</label>
+                            <input type="text" id="cms-school-name" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">URL Website Sekolah</label>
+                            <input type="text" id="cms-school-url" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">Nomor WhatsApp (mis: 628123..)</label>
+                            <input type="text" id="cms-wa" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-cyan-300 mb-1">Direct Email</label>
+                            <input type="text" id="cms-email" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-bold text-cyan-300 mb-1">Motto Hidup</label>
+                            <input type="text" id="cms-motto" class="w-full p-3.5 rounded-xl border-2 border-cyan-400/60 bg-slate-900 text-white" />
+                        </div>
+                    </div>
+
+                    <button onclick="saveGeneralSettings()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-6 py-3.5 rounded-xl text-xs shadow-md transition">
+                        💾 Simpan Perubahan Profil & Tautan
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 3: PROJECTS CARDS MANAGER -->
+            <div id="panel-projects" class="hidden space-y-4 max-w-4xl">
+                <div class="flex items-center justify-between p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400">
+                    <span class="font-black text-sm text-white">Daftar Kartu Proyek ICT</span>
+                    <button onclick="openProjectModal()" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs transition">
+                        + Tambah Proyek Card
+                    </button>
+                </div>
+
+                <div id="cms-projects-list" class="space-y-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 4: HOBBIES CARDS MANAGER -->
+            <div id="panel-hobbies" class="hidden space-y-4 max-w-4xl">
+                <div class="flex items-center justify-between p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400">
+                    <span class="font-black text-sm text-white">Daftar Kartu Hobi</span>
+                    <button onclick="openHobbyModal()" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs transition">
+                        + Tambah Hobi Card
+                    </button>
+                </div>
+
+                <div id="cms-hobbies-list" class="space-y-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 5: SKILLS CARDS MANAGER -->
+            <div id="panel-skills" class="hidden space-y-4 max-w-4xl">
+                <div class="flex items-center justify-between p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400">
+                    <span class="font-black text-sm text-white">Daftar Keahlian</span>
+                    <button onclick="openSkillModal()" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs transition">
+                        + Tambah Keahlian Card
+                    </button>
+                </div>
+
+                <div id="cms-skills-list" class="space-y-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 6: INBOX -->
+            <div id="panel-inbox" class="hidden space-y-4 max-w-4xl">
+                <div class="flex items-center justify-between p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400">
+                    <span class="font-black text-sm text-white">Pesan Diterima dari Form Web Publik</span>
+                    <button onclick="clearMessages()" class="text-xs text-rose-400 hover:underline font-bold">
+                        Hapus Semua Pesan
+                    </button>
+                </div>
+
+                <div id="cms-inbox-list" class="space-y-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- CONTENT PANEL 7: SECURITY SETTINGS -->
+            <div id="panel-security" class="hidden space-y-6 max-w-2xl">
+                <div class="p-6 bg-slate-950 rounded-3xl border-2 border-cyan-400 space-y-4 text-xs">
+                    <div class="flex items-center gap-3 border-b-2 border-slate-800 pb-3">
+                        <span class="text-3xl">🛡️</span>
+                        <div>
+                            <h3 class="font-typewriter-heading text-base text-white">Status Keamanan Multi-Lapis</h3>
+                            <p class="text-cyan-200 text-xs">Proteksi akses administrator Ronald Reagen Tjhoei</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-cyan-100">Status Login Kredensial Lapis 1</span>
+                            <span class="text-emerald-300 font-bold">✓ Terverifikasi</span>
+                        </div>
+                        <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-cyan-100">Status Pattern Lock "Bentuk V" Lapis 2</span>
+                            <span class="text-emerald-300 font-bold">✓ Terverifikasi</span>
+                        </div>
+                        <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-cyan-100">Proteksi Cooldown Rate-Limiter</span>
+                            <span class="text-emerald-300 font-bold">Aktif (30 Detik Cooldown)</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="handleAdminLogout()" class="w-full bg-rose-900 hover:bg-rose-800 text-white font-black py-3.5 rounded-xl transition">
+                            Kunci Kembali & Keluar Portal
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- SUB-MODAL FORMS (PROJECT, HOBBY, SKILL)                           -->
+    <!-- ================================================================= -->
+    <!-- Project Sub-Modal -->
+    <div id="modal-project" class="fixed inset-0 z-[100] bg-black/85 hidden flex items-center justify-center p-4 font-typewriter-mono">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-md w-full p-6 space-y-4 text-xs border-2 border-cyan-400 shadow-neon-bright">
+            <h3 id="proj-modal-title" class="font-typewriter-heading text-base text-cyan-300">Form Proyek Card</h3>
+            <input type="hidden" id="proj-edit-id" />
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Tag / Label</label>
+                <input type="text" id="proj-input-tag" placeholder="ICT Codehub Student" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Tahun</label>
+                <input type="text" id="proj-input-year" placeholder="2026" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Judul Proyek Card</label>
+                <input type="text" id="proj-input-title" placeholder="Portofolio Web..." class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Deskripsi</label>
+                <textarea id="proj-input-desc" rows="2" placeholder="Deskripsi singkat..." class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white"></textarea>
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Teks Tautan</label>
+                <input type="text" id="proj-input-linktext" placeholder="Portal ICT Class 9" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">URL Tautan Card</label>
+                <input type="text" id="proj-input-url" placeholder="https://..." class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeProjectModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                <button onclick="saveProjectItem()" class="px-5 py-2.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 rounded-xl font-black">Simpan Proyek</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hobby Sub-Modal -->
+    <div id="modal-hobby" class="fixed inset-0 z-[100] bg-black/85 hidden flex items-center justify-center p-4 font-typewriter-mono">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-md w-full p-6 space-y-4 text-xs border-2 border-cyan-400 shadow-neon-bright">
+            <h3 id="hobby-modal-title" class="font-typewriter-heading text-base text-cyan-300">Form Hobi Card</h3>
+            <input type="hidden" id="hobby-edit-id" />
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Emoji / Ikon</label>
+                <input type="text" id="hobby-input-icon" placeholder="💻" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Judul Hobi</label>
+                <input type="text" id="hobby-input-title" placeholder="Coding & Web Dev" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Deskripsi</label>
+                <textarea id="hobby-input-desc" rows="2" placeholder="Keterangan hobi..." class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white"></textarea>
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Label Tag Footer</label>
+                <input type="text" id="hobby-input-badgelabel" placeholder="Proyek Web" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Nilai Tag Footer</label>
+                <input type="text" id="hobby-input-badgeval" placeholder="4+ Karya" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeHobbyModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                <button onclick="saveHobbyItem()" class="px-5 py-2.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 rounded-xl font-black">Simpan Hobi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Sub-Modal -->
+    <div id="modal-skill" class="fixed inset-0 z-[100] bg-black/85 hidden flex items-center justify-center p-4 font-typewriter-mono">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-md w-full p-6 space-y-4 text-xs border-2 border-cyan-400 shadow-neon-bright">
+            <h3 id="skill-modal-title" class="font-typewriter-heading text-base text-cyan-300">Form Keahlian Card</h3>
+            <input type="hidden" id="skill-edit-id" />
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Emoji / Ikon</label>
+                <input type="text" id="skill-input-icon" placeholder="⚡" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Judul Keahlian</label>
+                <input type="text" id="skill-input-title" placeholder="Web Design" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div>
+                <label class="block font-bold text-cyan-300 mb-1">Keterangan Skill</label>
+                <input type="text" id="skill-input-desc" placeholder="HTML5, CSS3, Tailwind CSS" class="w-full p-3 rounded-xl border-2 border-cyan-400/60 bg-slate-950 text-white" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeSkillModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                <button onclick="saveSkillItem()" class="px-5 py-2.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300 text-slate-950 rounded-xl font-black">Simpan Keahlian</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- MAIN JAVASCRIPT LOGIC & FIREBASE SYNC                             -->
+    <!-- ================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Default Data Model
+        const defaultData = {
+            profile: {
+                name: "Ronald Reagen Tjhoei",
+                title: "Siswa SMP • Web Enthusiast • Student Leader",
+                bio: "Selamat datang di website pribadi saya! Saya Ronald, pelajar kelas 9 yang passionate mengembangkan tampilan web modern, aktif berolahraga, dan giat berorganisasi di sekolah.",
+                grade: "Kelas 9",
+                gradeBadge: "Class of 9",
+                stat1: "9",
+                stat2: "4+",
+                stat3: "3",
+                photoUrl: "https://share.google/ZBJU3gBXaZvalNEnj",
+                wallpaperUrl: "https://share.google/QWf1GTK1YCRefqGSI",
+                schoolName: "Sekolah Mutiara Bangsa",
+                schoolUrl: "https://mutiarabangsa.sch.id",
+                motto: "Terus belajar, berinovasi, dan membawa dampak positif bagi lingkungan sekitar.",
+                whatsapp: "6281234567890",
+                email: "ronaldreagen@mutiara.sch.id"
+            },
+            projects: [
+                {
+                    id: "p1",
+                    tag: "ICT Codehub Student",
+                    year: "2026",
+                    title: "Portofolio Web & Pemrograman Siswa",
+                    description: "Proyek tugas mandiri dan modul coding HTML/CSS interaktif yang dipublikasikan pada portal pembelajaran ICT Codehub Mutiara Bangsa.",
+                    linkText: "Portal ICT Class 9",
+                    url: "https://ictcodehub.web.id/student"
+                },
+                {
+                    id: "p2",
+                    tag: "Digital Showcase",
+                    year: "2026",
+                    title: "Showcase Landing Page Sekolah",
+                    description: "Rancangan tampilan web responsif modern berkonsep mobile-first untuk pengenalan profil siswa dan kegiatan ICT di Sekolah Mutiara Bangsa.",
+                    linkText: "Mutiara Bangsa 2",
+                    url: "https://ictcodehub.web.id/student"
+                }
+            ],
+            hobbies: [
+                {
+                    id: "h1",
+                    icon: "💻",
+                    title: "Coding & Web Dev",
+                    description: "Suka mengeksplorasi pembuatan tampilan website interaktif dengan HTML & CSS modern.",
+                    badgeLabel: "Proyek Web",
+                    badgeValue: "4+ Karya"
+                },
+                {
+                    id: "h2",
+                    icon: "🏀",
+                    title: "Bola Basket",
+                    description: "Aktif bermain basket bersama tim sekolah untuk melatih kerja sama tim dan stamina tubuh.",
+                    badgeLabel: "Posisi",
+                    badgeValue: "Point Guard"
+                },
+                {
+                    id: "h3",
+                    icon: "📚",
+                    title: "Membaca Tech",
+                    description: "Gemar membaca buku seputar perkembangan teknologi terkini dan komik edukasi.",
+                    badgeLabel: "Frekuensi",
+                    badgeValue: "Rutin Minggu"
+                }
+            ],
+            skills: [
+                { id: "s1", icon: "💻", title: "Web Design", desc: "HTML5, CSS3, Tailwind CSS & Responsive Layout" },
+                { id: "s2", icon: "🎨", title: "UI/UX Design", desc: "Figma dasar, Color Palette & Wireframing" },
+                { id: "s3", icon: "🏀", title: "Olahraga", desc: "Basket, Bulutangkis & Tim Olahraga Sekolah" },
+                { id: "s4", icon: "🗣️", title: "Public Speaking", desc: "Presentasi Kelompok & Panitia Acara Sekolah" }
+            ],
+            inbox: []
+        };
+
+        // Obfuscated Security Hashes (admin & reagen.sch.id)
+        const SEC_U_HASH = "YWRtaW4="; // base64 'admin'
+        const SEC_P_HASH = "cmVhZ2VuLnNjaC5pZA=="; // base64 'reagen.sch.id'
+        const V_PATTERN_NODES = [0, 7, 2]; // V Shape in 3x3 Grid (Top-Left -> Bottom-Center -> Top-Right)
+
+        // State & Local Store
+        window.appState = JSON.parse(localStorage.getItem('ronald_cms_data') || JSON.stringify(defaultData));
+        window.step1Passed = false;
+        window.isAdminLoggedIn = sessionStorage.getItem('ronald_admin_active') === 'true';
+        window.failedAttempts = 0;
+        window.isLockedOut = false;
+
+        // Firebase Sync Setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ronald-portfolio-app';
+        let db = null, auth = null;
+
+        if (typeof __firebase_config !== 'undefined') {
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                const initAuth = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms_data', 'config');
+                        onSnapshot(docRef, (snapshot) => {
+                            if (snapshot.exists()) {
+                                const cloudData = snapshot.data();
+                                window.appState = { ...window.appState, ...cloudData };
+                                renderFrontend();
+                                if (window.isAdminLoggedIn) populateCmsForms();
+                            }
+                        });
+                    } catch (e) {
+                        console.log('Firebase auth fallback to local');
+                    }
+                };
+                initAuth();
+            } catch (err) {
+                console.log('Local state mode active');
+            }
+        }
+
+        // Save State Function
+        window.syncState = async function() {
+            localStorage.setItem('ronald_cms_data', JSON.stringify(window.appState));
+            renderFrontend();
+
+            if (db && auth && auth.currentUser) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'cms_data', 'config');
+                    await setDoc(docRef, window.appState, { merge: true });
+                } catch (e) {
+                    console.error('Cloud state save error:', e);
+                }
+            }
+        };
+
+        // Render Public Frontend UI
+        window.renderFrontend = function() {
+            const p = window.appState.profile;
+
+            document.getElementById('display-name').textContent = p.name;
+            document.getElementById('display-title').textContent = p.title;
+            document.getElementById('display-bio').textContent = p.bio;
+            document.getElementById('display-stat-1').textContent = p.stat1;
+            document.getElementById('display-stat-2').textContent = p.stat2;
+            document.getElementById('display-stat-3').textContent = p.stat3;
+            document.getElementById('display-grade-badge').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>${p.grade}`;
+            
+            if (p.photoUrl) {
+                const img = document.getElementById('display-photo');
+                img.src = p.photoUrl;
+                img.style.display = 'block';
+                document.getElementById('photo-fallback').classList.add('hidden');
+            }
+            if (p.wallpaperUrl) {
+                document.getElementById('display-wallpaper-link').href = p.wallpaperUrl;
+            }
+
+            document.getElementById('bio-full-name').textContent = p.name;
+            document.getElementById('bio-school-link').textContent = p.schoolName;
+            document.getElementById('bio-school-link').href = p.schoolUrl;
+            document.getElementById('bio-motto').textContent = `"${p.motto}"`;
+            document.getElementById('edu-school-name').textContent = `SMP ${p.schoolName}`;
+            document.getElementById('edu-school-url').textContent = p.schoolUrl.replace(/^https?:\/\//, '');
+            document.getElementById('edu-school-url').href = p.schoolUrl;
+
+            if (document.getElementById('link-wa')) document.getElementById('link-wa').href = `https://wa.me/${p.whatsapp || ''}`;
+            if (document.getElementById('link-email')) document.getElementById('link-email').href = `mailto:${p.email || ''}`;
+            if (document.getElementById('footer-school')) {
+                document.getElementById('footer-school').textContent = p.schoolName || '';
+                document.getElementById('footer-school').href = p.schoolUrl || '#';
+            }
+
+            renderProjectsCards();
+            renderHobbiesCards();
+            renderSkillsCards();
+            updateBackendStats();
+        };
+
+        function renderProjectsCards() {
+            const container = document.getElementById('projects-container');
+            if (!container) return;
+            const projects = window.appState.projects || [];
+            container.innerHTML = projects.map(proj => `
+                <div class="bg-slate-900/90 rounded-2xl p-5 border-2 border-cyan-400/60 shadow-md card-hover-effect flex flex-col justify-between font-typewriter-mono">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black text-slate-950 bg-cyan-300 px-2.5 py-0.5 rounded-full border border-cyan-400 font-typewriter-mono">${proj.tag || 'ICT Card'}</span>
+                            <span class="text-xs font-bold text-amber-300 font-typewriter-mono">${proj.year || ''}</span>
+                        </div>
+                        <h3 class="font-bold font-typewriter-heading text-white text-base md:text-lg mb-2 text-glow-cyan">${proj.title}</h3>
+                        <p class="text-sm text-cyan-100 leading-relaxed mb-4">${proj.description}</p>
+                    </div>
+                    <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-black text-emerald-300 hover:text-amber-300 hover:underline font-typewriter-mono">
+                        <span>${proj.linkText || 'Buka Portal'}</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function renderHobbiesCards() {
+            const container = document.getElementById('hobbies-container');
+            if (!container) return;
+            const hobbies = window.appState.hobbies || [];
+            container.innerHTML = hobbies.map(hob => `
+                <div class="bg-slate-900/90 rounded-2xl p-4 border-2 border-emerald-400/60 shadow-md card-hover-effect flex flex-col justify-between font-typewriter-mono">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-slate-950 flex items-center justify-center text-2xl mb-3 border-2 border-emerald-400 shadow-inner">
+                            ${hob.icon}
+                        </div>
+                        <h3 class="font-bold font-typewriter-heading text-white text-sm md:text-base mb-1.5 text-glow-emerald">${hob.title}</h3>
+                        <p class="text-xs text-cyan-100 leading-relaxed mb-3">${hob.description}</p>
+                    </div>
+                    <div class="pt-2.5 border-t-2 border-slate-800 flex items-center justify-between text-xs font-typewriter-mono">
+                        <span class="text-cyan-200 font-medium">${hob.badgeLabel}</span>
+                        <span class="font-black text-slate-950 bg-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-400">${hob.badgeValue}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSkillsCards() {
+            const container = document.getElementById('skills-container');
+            if (!container) return;
+            const skills = window.appState.skills || [];
+            container.innerHTML = skills.map(sk => `
+                <div class="bg-slate-900/90 rounded-2xl p-4 border-2 border-cyan-400/60 shadow-md card-hover-effect flex items-start space-x-3 font-typewriter-mono">
+                    <div class="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center text-lg shrink-0 border-2 border-cyan-400 shadow-md">
+                        ${sk.icon}
+                    </div>
+                    <div>
+                        <h3 class="font-bold font-typewriter-heading text-white text-xs md:text-sm mb-1 text-glow-cyan">${sk.title}</h3>
+                        <p class="text-xs text-cyan-200 leading-snug">${sk.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBackendStats() {
+            const projCount = (window.appState.projects || []).length;
+            const hobCount = (window.appState.hobbies || []).length;
+            const inboxCount = (window.appState.inbox || []).length;
+
+            if (document.getElementById('stat-proj-count')) document.getElementById('stat-proj-count').textContent = projCount;
+            if (document.getElementById('stat-hobby-count')) document.getElementById('stat-hobby-count').textContent = hobCount;
+            if (document.getElementById('stat-inbox-count')) document.getElementById('stat-inbox-count').textContent = inboxCount;
+
+            const badge = document.getElementById('cms-inbox-badge');
+            if (badge) {
+                if (inboxCount > 0) {
+                    badge.textContent = inboxCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+
+        window.openSecurityGateway = function() {
+            if (window.isAdminLoggedIn) {
+                openBackendView();
+                return;
+            }
+            document.getElementById('view-security-auth').classList.remove('hidden');
+            document.getElementById('auth-step-1').classList.remove('hidden');
+            document.getElementById('auth-step-2').classList.add('hidden');
+        };
+
+        window.closeSecurityGateway = function() {
+            document.getElementById('view-security-auth').classList.add('hidden');
+        };
+
+        window.togglePassVisibility = function() {
+            const input = document.getElementById('auth-password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        };
+
+        // Step 1: Password Auth Handler
+        window.handleStep1Auth = function(e) {
+            e.preventDefault();
+            if (window.isLockedOut) {
+                showToast("Sistem sedang dikunci karena kesalahan berulang!", "⚠️");
+                return;
+            }
+
+            const u = document.getElementById('auth-username').value.trim();
+            const p = document.getElementById('auth-password').value.trim();
+
+            if (btoa(u) === SEC_U_HASH && btoa(p) === SEC_P_HASH) {
+                window.step1Passed = true;
+                showToast("Lapis 1 Berhasil! Silakan gambar Pattern V", "🔑");
+                document.getElementById('auth-step-1').classList.add('hidden');
+                document.getElementById('auth-step-2').classList.remove('hidden');
+                initPatternCanvas();
+            } else {
+                handleFailedAttempt();
+            }
+        };
+
+        function handleFailedAttempt() {
+            window.failedAttempts++;
+            if (window.failedAttempts >= 3) {
+                window.isLockedOut = true;
+                document.getElementById('auth-lockout-notice').classList.remove('hidden');
+                document.getElementById('btn-submit-step1').disabled = true;
+                document.getElementById('btn-submit-step1').classList.add('opacity-50');
+
+                let secondsLeft = 30;
+                const timerSpan = document.getElementById('cooldown-timer');
+                timerSpan.textContent = secondsLeft;
+
+                const interval = setInterval(() => {
+                    secondsLeft--;
+                    timerSpan.textContent = secondsLeft;
+                    if (secondsLeft <= 0) {
+                        clearInterval(interval);
+                        window.isLockedOut = false;
+                        window.failedAttempts = 0;
+                        document.getElementById('auth-lockout-notice').classList.add('hidden');
+                        document.getElementById('btn-submit-step1').disabled = false;
+                        document.getElementById('btn-submit-step1').classList.remove('opacity-50');
+                    }
+                }, 1000);
+
+                showToast("3x Gagal! Akses dikunci 30 detik.", "🔒");
+            } else {
+                showToast(`Kredensial Salah! Sisa percobaan: ${3 - window.failedAttempts}`, "❌");
+            }
+        }
+
+        // STEP 2: Interactive 3x3 Canvas Pattern Engine (Bentuk V)
+        let canvas, ctx;
+        let patternPath = [];
+        let isDrawing = false;
+        let gridNodes = [];
+
+        function initPatternCanvas() {
+            canvas = document.getElementById('pattern-canvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            patternPath = [];
+
+            gridNodes = [];
+            const size = canvas.width;
+            const step = size / 4;
+            let id = 0;
+            for (let r = 1; r <= 3; r++) {
+                for (let c = 1; c <= 3; c++) {
+                    gridNodes.push({ id: id++, x: c * step, y: r * step });
+                }
+            }
+
+            drawPatternGrid();
+
+            canvas.removeEventListener('pointerdown', startDraw);
+            canvas.removeEventListener('pointermove', drawMove);
+            window.removeEventListener('pointerup', endDraw);
+
+            canvas.addEventListener('pointerdown', startDraw);
+            canvas.addEventListener('pointermove', drawMove);
+            window.addEventListener('pointerup', endDraw);
+        }
+
+        function getPointerPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                y: (e.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            patternPath = [];
+            checkNodeHit(getPointerPos(e));
+        }
+
+        function drawMove(e) {
+            if (!isDrawing) return;
+            const pos = getPointerPos(e);
+            checkNodeHit(pos);
+            drawPatternGrid(pos);
+        }
+
+        function endDraw() {
+            isDrawing = false;
+            drawPatternGrid();
+        }
+
+        function checkNodeHit(pos) {
+            gridNodes.forEach(node => {
+                const dist = Math.hypot(node.x - pos.x, node.y - pos.y);
+                if (dist < 26 && !patternPath.includes(node.id)) {
+                    patternPath.push(node.id);
+                }
+            });
+        }
+
+        function drawPatternGrid(currentPos = null) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (patternPath.length > 0) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#00f3ff';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                const start = gridNodes[patternPath[0]];
+                ctx.moveTo(start.x, start.y);
+
+                for (let i = 1; i < patternPath.length; i++) {
+                    const node = gridNodes[patternPath[i]];
+                    ctx.lineTo(node.x, node.y);
+                }
+
+                if (currentPos && isDrawing) {
+                    ctx.lineTo(currentPos.x, currentPos.y);
+                }
+                ctx.stroke();
+            }
+
+            gridNodes.forEach(node => {
+                const isSelected = patternPath.includes(node.id);
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, isSelected ? 16 : 10, 0, Math.PI * 2);
+                ctx.fillStyle = isSelected ? '#10b981' : '#1e293b';
+                ctx.fill();
+
+                if (isSelected) {
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                }
+            });
+
+            const statusText = document.getElementById('pattern-status-text');
+            if (patternPath.length > 0) {
+                statusText.textContent = `Tersambung ${patternPath.length} titik`;
+            } else {
+                statusText.textContent = `Gambar Pola V...`;
+            }
+        }
+
+        window.resetPatternCanvas = function() {
+            patternPath = [];
+            drawPatternGrid();
+        };
+
+        window.verifyPatternLock = function() {
+            if (!window.step1Passed) {
+                showToast("Verifikasi lapis 1 terlebih dahulu!", "⚠️");
+                return;
+            }
+
+            const isVMatch = patternPath.length === 3 &&
+                             patternPath[0] === V_PATTERN_NODES[0] &&
+                             patternPath[1] === V_PATTERN_NODES[1] &&
+                             patternPath[2] === V_PATTERN_NODES[2];
+
+            if (isVMatch) {
+                window.isAdminLoggedIn = true;
+                sessionStorage.setItem('ronald_admin_active', 'true');
+                showToast("Pola 'V' Berhasil! Membuka Portal Admin...", "🔓");
+                closeSecurityGateway();
+                openBackendView();
+            } else {
+                const box = document.getElementById('pattern-box');
+                box.classList.add('animate-shake');
+                setTimeout(() => box.classList.remove('animate-shake'), 500);
+                showToast("Pola Salah! Gambar 'V' dari Kiri-Atas ➔ Bawah ➔ Kanan-Atas", "❌");
+                resetPatternCanvas();
+            }
+        };
+
+        window.openBackendView = function() {
+            document.getElementById('view-public').classList.add('hidden');
+            document.getElementById('view-backend').classList.remove('hidden');
+            populateCmsForms();
+            switchBackendTab('overview');
+        };
+
+        window.closeBackendToPublic = function() {
+            document.getElementById('view-backend').classList.add('hidden');
+            document.getElementById('view-public').classList.remove('hidden');
+            renderFrontend();
+        };
+
+        window.handleAdminLogout = function() {
+            window.isAdminLoggedIn = false;
+            window.step1Passed = false;
+            sessionStorage.removeItem('ronald_admin_active');
+            showToast("Anda telah keluar dari Backend.", "👋");
+            document.getElementById('view-backend').classList.add('hidden');
+            document.getElementById('view-public').classList.remove('hidden');
+            renderFrontend();
+        };
+
+        window.switchBackendTab = function(tabName) {
+            const tabs = ['overview', 'profile', 'projects', 'hobbies', 'skills', 'inbox', 'security'];
+            const titles = {
+                overview: "Dashboard Overview",
+                profile: "Kelola Profil & Link Media",
+                projects: "Proyek Cards Manager",
+                hobbies: "Hobi Cards Manager",
+                skills: "Keahlian Cards Manager",
+                inbox: "Inbox Pesan Masuk",
+                security: "Keamanan & Pengaturan Akses"
+            };
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`nav-btn-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+
+                if (t === tabName) {
+                    btn.className = "w-full text-left p-3.5 rounded-xl flex items-center justify-between bg-cyan-400 text-slate-950 font-black transition";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "w-full text-left p-3.5 rounded-xl flex items-center justify-between text-cyan-200 hover:text-white hover:bg-slate-900 font-bold transition";
+                    panel.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('cms-page-title').textContent = titles[tabName] || "Dashboard";
+        };
+
+        // Populate Forms with Active Data
+        window.populateCmsForms = function() {
+            const p = window.appState.profile;
+            document.getElementById('cms-name').value = p.name || '';
+            document.getElementById('cms-title').value = p.title || '';
+            document.getElementById('cms-bio').value = p.bio || '';
+            document.getElementById('cms-photo').value = p.photoUrl || '';
+            document.getElementById('cms-wallpaper').value = p.wallpaperUrl || '';
+            document.getElementById('cms-school-name').value = p.schoolName || '';
+            document.getElementById('cms-school-url').value = p.schoolUrl || '';
+            document.getElementById('cms-wa').value = p.whatsapp || '';
+            document.getElementById('cms-email').value = p.email || '';
+            document.getElementById('cms-motto').value = p.motto || '';
+
+            renderCmsProjectsList();
+            renderCmsHobbiesList();
+            renderCmsSkillsList();
+            renderCmsInboxList();
+            updateBackendStats();
+        };
+
+        // Save General Settings
+        window.saveGeneralSettings = function() {
+            window.appState.profile.name = document.getElementById('cms-name').value;
+            window.appState.profile.title = document.getElementById('cms-title').value;
+            window.appState.profile.bio = document.getElementById('cms-bio').value;
+            window.appState.profile.photoUrl = document.getElementById('cms-photo').value;
+            window.appState.profile.wallpaperUrl = document.getElementById('cms-wallpaper').value;
+            window.appState.profile.schoolName = document.getElementById('cms-school-name').value;
+            window.appState.profile.schoolUrl = document.getElementById('cms-school-url').value;
+            window.appState.profile.whatsapp = document.getElementById('cms-wa').value;
+            window.appState.profile.email = document.getElementById('cms-email').value;
+            window.appState.profile.motto = document.getElementById('cms-motto').value;
+
+            window.syncState();
+            showToast("Pengaturan Profil & Tautan disimpan!", "💾");
+        };
+
+        // PROJECTS CRUD
+        function renderCmsProjectsList() {
+            const list = document.getElementById('cms-projects-list');
+            list.innerHTML = (window.appState.projects || []).map(proj => `
+                <div class="p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-typewriter-mono">
+                    <div>
+                        <div class="font-extrabold text-sm text-white">${proj.title}</div>
+                        <div class="text-xs text-cyan-200 mt-0.5">${proj.tag} • ${proj.year} • <a href="${proj.url}" target="_blank" class="text-amber-300 hover:underline">${proj.url}</a></div>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="openProjectModal('${proj.id}')" class="px-3.5 py-1.5 bg-amber-400 text-slate-950 rounded-xl font-bold text-xs hover:bg-amber-300">Edit</button>
+                        <button onclick="deleteProject('${proj.id}')" class="px-3.5 py-1.5 bg-rose-500 text-white rounded-xl font-bold text-xs hover:bg-rose-600">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openProjectModal = function(id = null) {
+            document.getElementById('modal-project').classList.remove('hidden');
+            if (id) {
+                const proj = window.appState.projects.find(p => p.id === id);
+                document.getElementById('proj-edit-id').value = id;
+                document.getElementById('proj-input-tag').value = proj.tag;
+                document.getElementById('proj-input-year').value = proj.year;
+                document.getElementById('proj-input-title').value = proj.title;
+                document.getElementById('proj-input-desc').value = proj.description;
+                document.getElementById('proj-input-linktext').value = proj.linkText;
+                document.getElementById('proj-input-url').value = proj.url;
+            } else {
+                document.getElementById('proj-edit-id').value = '';
+                document.getElementById('proj-input-tag').value = 'ICT Codehub Card';
+                document.getElementById('proj-input-year').value = '2026';
+                document.getElementById('proj-input-title').value = '';
+                document.getElementById('proj-input-desc').value = '';
+                document.getElementById('proj-input-linktext').value = 'Lihat Proyek';
+                document.getElementById('proj-input-url').value = '';
+            }
+        };
+
+        window.closeProjectModal = function() {
+            document.getElementById('modal-project').classList.add('hidden');
+        };
+
+        window.saveProjectItem = function() {
+            const id = document.getElementById('proj-edit-id').value;
+            const newItem = {
+                id: id || 'p_' + Date.now(),
+                tag: document.getElementById('proj-input-tag').value || 'ICT Card',
+                year: document.getElementById('proj-input-year').value || '2026',
+                title: document.getElementById('proj-input-title').value || 'Proyek Card Baru',
+                description: document.getElementById('proj-input-desc').value || '',
+                linkText: document.getElementById('proj-input-linktext').value || 'Buka Link',
+                url: document.getElementById('proj-input-url').value || '#'
+            };
+
+            if (id) {
+                const idx = window.appState.projects.findIndex(p => p.id === id);
+                if (idx !== -1) window.appState.projects[idx] = newItem;
+            } else {
+                window.appState.projects.push(newItem);
+            }
+
+            window.syncState();
+            renderCmsProjectsList();
+            closeProjectModal();
+            showToast("Proyek Card tersimpan!", "💻");
+        };
+
+        window.deleteProject = function(id) {
+            window.appState.projects = window.appState.projects.filter(p => p.id !== id);
+            window.syncState();
+            renderCmsProjectsList();
+            showToast("Proyek Card dihapus.", "🗑️");
+        };
+
+        // HOBBIES CRUD
+        function renderCmsHobbiesList() {
+            const list = document.getElementById('cms-hobbies-list');
+            list.innerHTML = (window.appState.hobbies || []).map(hob => `
+                <div class="p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400/60 flex items-center justify-between font-typewriter-mono">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">${hob.icon}</span>
+                        <div>
+                            <div class="font-extrabold text-sm text-white">${hob.title}</div>
+                            <div class="text-xs text-cyan-200">${hob.badgeLabel}: ${hob.badgeValue}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openHobbyModal('${hob.id}')" class="px-3.5 py-1.5 bg-amber-400 text-slate-950 rounded-xl font-bold text-xs hover:bg-amber-300">Edit</button>
+                        <button onclick="deleteHobby('${hob.id}')" class="px-3.5 py-1.5 bg-rose-500 text-white rounded-xl font-bold text-xs hover:bg-rose-600">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openHobbyModal = function(id = null) {
+            document.getElementById('modal-hobby').classList.remove('hidden');
+            if (id) {
+                const hob = window.appState.hobbies.find(h => h.id === id);
+                document.getElementById('hobby-edit-id').value = id;
+                document.getElementById('hobby-input-icon').value = hob.icon;
+                document.getElementById('hobby-input-title').value = hob.title;
+                document.getElementById('hobby-input-desc').value = hob.description;
+                document.getElementById('hobby-input-badgelabel').value = hob.badgeLabel;
+                document.getElementById('hobby-input-badgeval').value = hob.badgeValue;
+            } else {
+                document.getElementById('hobby-edit-id').value = '';
+                document.getElementById('hobby-input-icon').value = '🎯';
+                document.getElementById('hobby-input-title').value = '';
+                document.getElementById('hobby-input-desc').value = '';
+                document.getElementById('hobby-input-badgelabel').value = 'Status';
+                document.getElementById('hobby-input-badgeval').value = 'Aktif';
+            }
+        };
+
+        window.closeHobbyModal = function() {
+            document.getElementById('modal-hobby').classList.add('hidden');
+        };
+
+        window.saveHobbyItem = function() {
+            const id = document.getElementById('hobby-edit-id').value;
+            const newItem = {
+                id: id || 'h_' + Date.now(),
+                icon: document.getElementById('hobby-input-icon').value || '🎯',
+                title: document.getElementById('hobby-input-title').value || 'Hobi Baru',
+                description: document.getElementById('hobby-input-desc').value || '',
+                badgeLabel: document.getElementById('hobby-input-badgelabel').value || 'Minat',
+                badgeValue: document.getElementById('hobby-input-badgeval').value || 'Aktif'
+            };
+
+            if (id) {
+                const idx = window.appState.hobbies.findIndex(h => h.id === id);
+                if (idx !== -1) window.appState.hobbies[idx] = newItem;
+            } else {
+                window.appState.hobbies.push(newItem);
+            }
+
+            window.syncState();
+            renderCmsHobbiesList();
+            closeHobbyModal();
+            showToast("Hobi Card tersimpan!", "🎯");
+        };
+
+        window.deleteHobby = function(id) {
+            window.appState.hobbies = window.appState.hobbies.filter(h => h.id !== id);
+            window.syncState();
+            renderCmsHobbiesList();
+            showToast("Hobi Card dihapus.", "🗑️");
+        };
+
+        // SKILLS CRUD
+        function renderCmsSkillsList() {
+            const list = document.getElementById('cms-skills-list');
+            list.innerHTML = (window.appState.skills || []).map(sk => `
+                <div class="p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400/60 flex items-center justify-between font-typewriter-mono">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">${sk.icon}</span>
+                        <div>
+                            <div class="font-extrabold text-sm text-white">${sk.title}</div>
+                            <div class="text-xs text-cyan-200">${sk.desc}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openSkillModal('${sk.id}')" class="px-3.5 py-1.5 bg-amber-400 text-slate-950 rounded-xl font-bold text-xs hover:bg-amber-300">Edit</button>
+                        <button onclick="deleteSkill('${sk.id}')" class="px-3.5 py-1.5 bg-rose-500 text-white rounded-xl font-bold text-xs hover:bg-rose-600">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openSkillModal = function(id = null) {
+            document.getElementById('modal-skill').classList.remove('hidden');
+            if (id) {
+                const sk = window.appState.skills.find(s => s.id === id);
+                document.getElementById('skill-edit-id').value = id;
+                document.getElementById('skill-input-icon').value = sk.icon;
+                document.getElementById('skill-input-title').value = sk.title;
+                document.getElementById('skill-input-desc').value = sk.desc;
+            } else {
+                document.getElementById('skill-edit-id').value = '';
+                document.getElementById('skill-input-icon').value = '⚡';
+                document.getElementById('skill-input-title').value = '';
+                document.getElementById('skill-input-desc').value = '';
+            }
+        };
+
+        window.closeSkillModal = function() {
+            document.getElementById('modal-skill').classList.add('hidden');
+        };
+
+        window.saveSkillItem = function() {
+            const id = document.getElementById('skill-edit-id').value;
+            const newItem = {
+                id: id || 's_' + Date.now(),
+                icon: document.getElementById('skill-input-icon').value || '⚡',
+                title: document.getElementById('skill-input-title').value || 'Keahlian Baru',
+                desc: document.getElementById('skill-input-desc').value || ''
+            };
+
+            if (id) {
+                const idx = window.appState.skills.findIndex(s => s.id === id);
+                if (idx !== -1) window.appState.skills[idx] = newItem;
+            } else {
+                window.appState.skills.push(newItem);
+            }
+
+            window.syncState();
+            renderCmsSkillsList();
+            closeSkillModal();
+            showToast("Keahlian tersimpan!", "⚡");
+        };
+
+        window.deleteSkill = function(id) {
+            window.appState.skills = window.appState.skills.filter(s => s.id !== id);
+            window.syncState();
+            renderCmsSkillsList();
+            showToast("Keahlian dihapus.", "🗑️");
+        };
+
+        // Contact Form Submission
+        window.handleContactSubmit = function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const pesan = document.getElementById('pesan').value;
+
+            const msgObj = {
+                id: 'msg_' + Date.now(),
+                nama, email, pesan,
+                date: new Date().toLocaleString('id-ID')
+            };
+
+            if (!window.appState.inbox) window.appState.inbox = [];
+            window.appState.inbox.unshift(msgObj);
+            window.syncState();
+
+            document.getElementById('contact-form').reset();
+            showToast("Pesan Anda telah terkirim ke Admin Ronald!", "📩");
+        };
+
+        function renderCmsInboxList() {
+            const list = document.getElementById('cms-inbox-list');
+            const inbox = window.appState.inbox || [];
+
+            if (inbox.length > 0) {
+                list.innerHTML = inbox.map(msg => `
+                    <div class="p-4 bg-slate-950 rounded-2xl border-2 border-cyan-400/60 space-y-1 font-typewriter-mono">
+                        <div class="flex justify-between items-center">
+                            <span class="font-extrabold text-sm text-amber-300">${msg.nama} (${msg.email})</span>
+                            <span class="text-xs text-cyan-300">${msg.date}</span>
+                        </div>
+                        <p class="text-xs text-white leading-relaxed">${msg.pesan}</p>
+                    </div>
+                `).join('');
+            } else {
+                list.innerHTML = `<p class="text-cyan-200 italic text-center py-6 text-xs">Belum ada pesan masuk.</p>`;
+            }
+        }
+
+        window.clearMessages = function() {
+            window.appState.inbox = [];
+            window.syncState();
+            renderCmsInboxList();
+            showToast("Inbox telah dibersihkan.", "🗑️");
+        };
+
+        // Toast Helper
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3500);
+        }
+
+        // Initial Exec
+        renderFrontend();
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- MINI GAME ULAR SCRIPT (STANDALONE VANILLA JS)                    -->
+    <!-- ================================================================= -->
+    <script>
+        (() => {
+            const snakeCanvas = document.getElementById('snakeGameCanvas');
+            if (!snakeCanvas) return;
+
+            const sCtx = snakeCanvas.getContext('2d');
+            const sContainer = document.getElementById('snake-canvas-container');
+            const sScoreEl = document.getElementById('snake-current-score');
+            const sHighScoreEl = document.getElementById('snake-high-score');
+            const sOverlay = document.getElementById('snake-overlay');
+            const sOverlayIcon = document.getElementById('snake-overlay-icon');
+            const sOverlayTitle = document.getElementById('snake-overlay-title');
+            const sOverlayDesc = document.getElementById('snake-overlay-desc');
+            const sRulesList = document.getElementById('snake-rules-list');
+            const sStartBtn = document.getElementById('snake-start-btn');
+            const sRestartBtn = document.getElementById('snake-restart-btn');
+            const sDpadButtons = document.querySelectorAll('[data-snake-dir]');
+
+            const GRID_SIZE = 20;
+            const WIN_SCORE = 300;
+            const POINTS_PER_FOOD = 10;
+            const INITIAL_SPEED = 140;
+            const MIN_SPEED = 70;
+            const STORAGE_KEY = 'ronald_snake_high_score_v1';
+
+            let snake = [
+                { x: 6, y: 10 },
+                { x: 5, y: 10 },
+                { x: 4, y: 10 }
+            ];
+            let food = { x: 14, y: 10 };
+            let direction = { x: 1, y: 0 };
+            let nextDirection = { x: 1, y: 0 };
+            let score = 0;
+            let highScore = 0;
+            let gameSpeed = INITIAL_SPEED;
+            let gameLoopTimeout = null;
+            let isGameRunning = false;
+            let cellSize = 20;
+
+            function loadHighScore() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    highScore = saved ? parseInt(saved, 10) || 0 : 0;
+                } catch (e) {
+                    highScore = 0;
+                }
+                sHighScoreEl.textContent = highScore;
+            }
+
+            function saveHighScore(newScore) {
+                if (newScore > highScore) {
+                    highScore = newScore;
+                    sHighScoreEl.textContent = highScore;
+                    try {
+                        localStorage.setItem(STORAGE_KEY, highScore.toString());
+                    } catch (e) {}
+                }
+            }
+
+            function resizeSnakeCanvas() {
+                const rect = sContainer.getBoundingClientRect();
+                const size = Math.floor(rect.width) || 320;
+                const dpr = window.devicePixelRatio || 1;
+
+                snakeCanvas.width = size * dpr;
+                snakeCanvas.height = size * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                cellSize = size / GRID_SIZE;
+                drawSnakeGame();
+            }
+
+            function initSnakeGame() {
+                clearTimeout(gameLoopTimeout);
+                snake = [
+                    { x: 6, y: 10 },
+                    { x: 5, y: 10 },
+                    { x: 4, y: 10 }
+                ];
+                direction = { x: 1, y: 0 };
+                nextDirection = { x: 1, y: 0 };
+                score = 0;
+                gameSpeed = INITIAL_SPEED;
+                sScoreEl.textContent = score;
+
+                spawnFood();
+                isGameRunning = true;
+                sOverlay.classList.add('opacity-0', 'pointer-events-none');
+                resizeSnakeCanvas();
+                runSnakeLoop();
+            }
+
+            function spawnFood() {
+                let valid = false;
+                while (!valid) {
+                    const rx = Math.floor(Math.random() * GRID_SIZE);
+                    const ry = Math.floor(Math.random() * GRID_SIZE);
+                    if (!snake.some(seg => seg.x === rx && seg.y === ry)) {
+                        food = { x: rx, y: ry };
+                        valid = true;
+                    }
+                }
+            }
+
+            function changeSnakeDirection(newDir) {
+                if (!isGameRunning) return;
+                if (newDir === 'UP' && direction.y !== 1) nextDirection = { x: 0, y: -1 };
+                else if (newDir === 'DOWN' && direction.y !== -1) nextDirection = { x: 0, y: 1 };
+                else if (newDir === 'LEFT' && direction.x !== 1) nextDirection = { x: -1, y: 0 };
+                else if (newDir === 'RIGHT' && direction.x !== -1) nextDirection = { x: 1, y: 0 };
+            }
+
+            function runSnakeLoop() {
+                if (!isGameRunning) return;
+                updateSnakeGame();
+                if (isGameRunning) {
+                    drawSnakeGame();
+                    gameLoopTimeout = setTimeout(runSnakeLoop, gameSpeed);
+                }
+            }
+
+            function updateSnakeGame() {
+                direction = { ...nextDirection };
+                const head = {
+                    x: snake[0].x + direction.x,
+                    y: snake[0].y + direction.y
+                };
+
+                if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+                    endSnakeGame(false, 'Ular menabrak dinding pembatas arena!');
+                    return;
+                }
+
+                if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+                    endSnakeGame(false, 'Ular menggigit tubuhnya sendiri!');
+                    return;
+                }
+
+                snake.unshift(head);
+
+                if (head.x === food.x && head.y === food.y) {
+                    score += POINTS_PER_FOOD;
+                    sScoreEl.textContent = score;
+                    saveHighScore(score);
+
+                    if (score >= WIN_SCORE) {
+                        drawSnakeGame();
+                        endSnakeGame(true, `Luar biasa! Kamu berhasil mencapai ${WIN_SCORE} poin!`);
+                        return;
+                    }
+
+                    gameSpeed = Math.max(MIN_SPEED, INITIAL_SPEED - Math.floor(score / 20) * 5);
+                    spawnFood();
+                } else {
+                    snake.pop();
+                }
+            }
+
+            function endSnakeGame(isWin, reasonText) {
+                isGameRunning = false;
+                clearTimeout(gameLoopTimeout);
+                saveHighScore(score);
+
+                sRulesList.style.display = 'none';
+                sOverlayIcon.textContent = isWin ? '🏆' : '💥';
+                sOverlayTitle.textContent = isWin ? 'Kamu Menang!' : 'Permainan Berakhir!';
+                sOverlayTitle.style.color = isWin ? '#facc15' : '#f43f5e';
+                sOverlayDesc.innerHTML = `${reasonText}<br><br>Skor Akhir: <strong class="text-emerald-300">${score}</strong> | Rekor: <strong class="text-amber-300">${highScore}</strong>`;
+                sStartBtn.innerHTML = '🔄 Main Lagi';
+                sOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            }
+
+            function drawRoundedRect(context, x, y, width, height, radius) {
+                context.beginPath();
+                context.moveTo(x + radius, y);
+                context.lineTo(x + width - radius, y);
+                context.quadraticCurveTo(x + width, y, x + width, y + radius);
+                context.lineTo(x + width, y + height - radius);
+                context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                context.lineTo(x + radius, y + height);
+                context.quadraticCurveTo(x, y + height, x, y + height - radius);
+                context.lineTo(x, y + radius);
+                context.quadraticCurveTo(x, y, x + radius, y);
+                context.closePath();
+            }
+
+            function drawSnakeEyes(head) {
+                const eyeRadius = Math.max(1.8, cellSize * 0.11);
+                const centerX = (head.x + 0.5) * cellSize;
+                const centerY = (head.y + 0.5) * cellSize;
+                const offsetForward = cellSize * 0.2;
+                const offsetSide = cellSize * 0.2;
+
+                let eye1 = { x: centerX, y: centerY };
+                let eye2 = { x: centerX, y: centerY };
+
+                if (direction.x === 1) {
+                    eye1 = { x: centerX + offsetForward, y: centerY - offsetSide };
+                    eye2 = { x: centerX + offsetForward, y: centerY + offsetSide };
+                } else if (direction.x === -1) {
+                    eye1 = { x: centerX - offsetForward, y: centerY - offsetSide };
+                    eye2 = { x: centerX - offsetForward, y: centerY + offsetSide };
+                } else if (direction.y === -1) {
+                    eye1 = { x: centerX - offsetSide, y: centerY - offsetForward };
+                    eye2 = { x: centerX + offsetSide, y: centerY - offsetForward };
+                } else if (direction.y === 1) {
+                    eye1 = { x: centerX - offsetSide, y: centerY + offsetForward };
+                    eye2 = { x: centerX + offsetSide, y: centerY + offsetForward };
+                }
+
+                sCtx.fillStyle = '#020617';
+                sCtx.beginPath();
+                sCtx.arc(eye1.x, eye1.y, eyeRadius, 0, Math.PI * 2);
+                sCtx.arc(eye2.x, eye2.y, eyeRadius, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+
+            function drawSnakeGame() {
+                const boardSize = cellSize * GRID_SIZE;
+                sCtx.fillStyle = '#020617';
+                sCtx.fillRect(0, 0, boardSize, boardSize);
+
+                sCtx.strokeStyle = 'rgba(0, 243, 255, 0.06)';
+                sCtx.lineWidth = 1;
+                for (let i = 1; i < GRID_SIZE; i++) {
+                    const pos = i * cellSize;
+                    sCtx.beginPath();
+                    sCtx.moveTo(pos, 0);
+                    sCtx.lineTo(pos, boardSize);
+                    sCtx.stroke();
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(0, pos);
+                    sCtx.lineTo(boardSize, pos);
+                    sCtx.stroke();
+                }
+
+                // Gambar Apel
+                const foodCenterX = (food.x + 0.5) * cellSize;
+                const foodCenterY = (food.y + 0.5) * cellSize;
+                const foodRadius = cellSize * 0.38;
+
+                sCtx.save();
+                sCtx.shadowColor = 'rgba(244, 63, 94, 0.85)';
+                sCtx.shadowBlur = 12;
+                sCtx.fillStyle = '#f43f5e';
+                sCtx.beginPath();
+                sCtx.arc(foodCenterX, foodCenterY, foodRadius, 0, Math.PI * 2);
+                sCtx.fill();
+
+                sCtx.fillStyle = '#34d399';
+                sCtx.beginPath();
+                sCtx.ellipse(
+                    foodCenterX + foodRadius * 0.3,
+                    foodCenterY - foodRadius * 0.85,
+                    foodRadius * 0.35,
+                    foodRadius * 0.18,
+                    -Math.PI / 4,
+                    0,
+                    Math.PI * 2
+                );
+                sCtx.fill();
+                sCtx.restore();
+
+                // Gambar Ular
+                snake.forEach((segment, index) => {
+                    const isHead = index === 0;
+                    const padding = isHead ? 1 : 2;
+                    const x = segment.x * cellSize + padding;
+                    const y = segment.y * cellSize + padding;
+                    const w = cellSize - padding * 2;
+                    const h = cellSize - padding * 2;
+                    const radius = isHead ? cellSize * 0.32 : cellSize * 0.24;
+
+                    sCtx.save();
+                    if (isHead) {
+                        sCtx.fillStyle = '#00f3ff';
+                        sCtx.shadowColor = 'rgba(0, 243, 255, 0.6)';
+                        sCtx.shadowBlur = 10;
+                    } else {
+                        const ratio = Math.max(0.45, 1 - index / (snake.length + 5));
+                        sCtx.fillStyle = `rgba(16, 185, 129, ${ratio})`;
+                    }
+
+                    drawRoundedRect(sCtx, x, y, w, h, radius);
+                    sCtx.fill();
+                    sCtx.restore();
+
+                    if (isHead) drawSnakeEyes(segment);
+                });
+            }
+
+            // Keyboard Controls
+            window.addEventListener('keydown', (e) => {
+                if (!isGameRunning) return;
+                const key = e.key;
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
+                    e.preventDefault();
+                }
+
+                if (key === 'ArrowUp' || key === 'w' || key === 'W') changeSnakeDirection('UP');
+                else if (key === 'ArrowDown' || key === 's' || key === 'S') changeSnakeDirection('DOWN');
+                else if (key === 'ArrowLeft' || key === 'a' || key === 'A') changeSnakeDirection('LEFT');
+                else if (key === 'ArrowRight' || key === 'd' || key === 'D') changeSnakeDirection('RIGHT');
+            });
+
+            // D-Pad Controls
+            sDpadButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    changeSnakeDirection(btn.getAttribute('data-snake-dir'));
+                });
+            });
+
+            // Swipe Controls
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            sContainer.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            sContainer.addEventListener('touchend', (e) => {
+                if (!isGameRunning || e.changedTouches.length === 0) return;
+                const diffX = e.changedTouches[0].clientX - touchStartX;
+                const diffY = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(diffX) < 24 && Math.abs(diffY) < 24) return;
+
+                if (Math.abs(diffX) > Math.abs(diffY)) {
+                    changeSnakeDirection(diffX > 0 ? 'RIGHT' : 'LEFT');
+                } else {
+                    changeSnakeDirection(diffY > 0 ? 'DOWN' : 'UP');
+                }
+            }, { passive: true });
+
+            sStartBtn.addEventListener('click', initSnakeGame);
+            sRestartBtn.addEventListener('click', () => {
+                sOverlayTitle.style.color = '#ffffff';
+                initSnakeGame();
+            });
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(() => resizeSnakeCanvas());
+                observer.observe(sContainer);
+            }
+            window.addEventListener('resize', resizeSnakeCanvas);
+
+            loadHighScore();
+            resizeSnakeCanvas();
+        })();
+    </script>
+</body>
+</html>
